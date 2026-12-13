@@ -36,6 +36,32 @@ LoD quad can be written in exactly this layout by building four
 and render type decide which block model the pack samples, so they must come
 from the LoD block data, not from a guess.
 
+### 1b. Byte layout of the base vertex (Angelia 2.2.53, from the decompiled
+`QuadRelativeChunkVertex`)
+
+Per quad: an 8 byte header with two unsigned ints (`a_QuadData`), then four
+vertices of 20 bytes each. Per vertex:
+
+| offset | attribute | type |
+| --- | --- | --- |
+| 0 | `a_Position` | 3 x unsigned short, offset from the quad origin (normalized later by the vertex shader) |
+| 6 | `a_LightCoord` | 1 x unsigned short, packed sky/block light |
+| 8 | `a_TexCoord` | 2 x unsigned short, 20 bit fixed point 1/1048576 |
+| 12 | `a_Color` | 4 x signed byte, vertex AO, 255 = unoccluded |
+| 16 | `a_LowBits` | 1 x unsigned int, the low bits the 20 bit fields lost to the shift |
+
+Position quantisation: `round(clamp(v, -8388608, 2.5165824E7) * 1048576)`.
+Origin: `(min >> 18) + 32`, clamped to 0..127. A per-quad shift of 0..7 bits is
+chosen so the largest offset from the origin still fits in 21 bits. Texture:
+`round(clamp(u, 0, 1) * 1048576)`, clamped to 1048575.
+
+Because the header mixes origin, shift, material and low bits, writing it by
+hand is not worth it: call
+`QuadRelativeChunkVertex.createEncoder(20)` (the Iris header size) and let
+Angelica pack the header and the base vertices, then write the Iris extension
+fields into the 20 byte header. That is the same path
+`IrisQuadRelativeChunkVertexEncoder` takes.
+
 ## 2. Program and uniforms: reuse the chunk shader interface
 
 `net.coderbot.iris.celeritas.IrisCeleritasChunkShaderInterface`
