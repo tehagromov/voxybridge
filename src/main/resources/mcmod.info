@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "voxybridge",
+    "name": "Voxy Bridge",
+    "description": "Bridge mod: renders Voxy LOD terrain on Minecraft 1.7.10 with the Angelica renderer",
+    "version": "${modVersion}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/GTNewHorizons/Angelica",
+    "updateUrl": "",
+    "authorList": ["omasa"],
+    "credits": "Original Voxy by MCRcortex, Angelica by GTNewHorizons",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["angelica", "gtnhlib"]
+  }
+]
