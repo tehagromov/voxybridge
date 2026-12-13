@@ -72,8 +72,23 @@ convention plugin; the toolchain runs Java 8 bytecode.
 - GTNH Lib 0.11 or newer
 - Untouched LWJGL2 / Java 8 stack, or LWJGL3ify
 
+## Provenance and licence
+
+This is a port, not an original project.
+
+- The LoD renderer in `com.voxybridge.client.core` is derived from **Voxy** by
+  MCRcortex, which is **All Rights Reserved**, not open source. It forbids
+  redistribution and unofficial backports.
+- **Angelica** by GT New Horizons is LGPL-3.0. It is called reflectively; no
+  Angelica code is copied here.
+- The Voxy core is used with the author's permission only. Until that permission
+  exists in writing, this repository stays private.
+
+No open source licence is declared, because the licence of the derived work does
+not allow it. See [NOTICE.md](NOTICE.md) for the details.
+
 ## Credits
 
-- Voxy by MCRcortex, MIT licensed upstream
-- Angelica and Celeritas by the GT New Horizons team
+- Voxy by MCRcortex (All Rights Reserved)
+- Angelica and Celeritas by the GT New Horizons team (LGPL-3.0)
 - The 1.7.10 lift in this repository builds on that work
