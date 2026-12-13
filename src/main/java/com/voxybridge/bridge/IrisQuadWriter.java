@@ -52,7 +52,9 @@ public final class IrisQuadWriter {
      *
      * @param out          destination buffer, at least {@code offset + QUAD_SIZE} writable
      * @param offset       where the quad starts
-     * @param positions    12 floats, four xyz triples, in block coordinates
+     * @param positions    12 floats, four xyz triples, relative to the section
+     *                     origin (the same space the chunk mesher uses, which is
+     *                     why the 7 bit quad origin can hold them)
      * @param uvs          8 floats, four uv pairs, 0..1
      * @param light        packed sky/block light, as the chunk mesher produces it
      * @param ao           four vertex AO values, 255 means unoccluded
@@ -113,8 +115,9 @@ public final class IrisQuadWriter {
         }
         final float uCenter = uSum * 0.25f * TEXTURE_SCALE;
         final float vCenter = vSum * 0.25f * TEXTURE_SCALE;
-        out.putShort(offset + 16, (short) quantizeTexture(uCenter));
-        out.putShort(offset + 18, (short) quantizeTexture(vCenter));
+        //mc_midTexCoord is 0..1 in 16 bits, unlike the 1/1048576 texture fields
+        out.putShort(offset + 16, (short) Math.round(Math.min(1.0f, uCenter / TEXTURE_SCALE) * 65535.0f));
+        out.putShort(offset + 18, (short) Math.round(Math.min(1.0f, vCenter / TEXTURE_SCALE) * 65535.0f));
 
         int vertex = offset + HEADER_SIZE;
         for (int i = 0; i < 4; i++) {
