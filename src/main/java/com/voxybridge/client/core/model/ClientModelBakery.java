@@ -376,6 +376,20 @@ public class ClientModelBakery implements ModelBakerySubsystem {
             public boolean hasModelForBlockId(int blockId) {
                 return getModelId(blockId) >= 0;
             }
+
+            @Override
+            public int getBlockIdForModel(int modelId) {
+                if (modelId <= 0) {
+                    return -1;
+                }
+                int[] ids = rawModelIds;
+                for (int blockId = 1; blockId < ids.length; blockId++) {
+                    if (ids[blockId] == modelId) {
+                        return blockId;
+                    }
+                }
+                return -1;
+            }
         };
     }
 

@@ -13,4 +13,9 @@ public interface IModelManager {
     int getModelId(int blockId);
 
     boolean hasModelForBlockId(int blockId);
+
+    //Reverse of getModelId: the first block id using a model, or -1.
+    //Needed when writing a LoD quad for a shader pack, because the quad
+    //carries the model id but the pack wants the block id.
+    int getBlockIdForModel(int modelId);
 }
