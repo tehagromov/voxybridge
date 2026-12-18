@@ -1,0 +1,77 @@
+package com.gtnewhorizons.voxyangelica.client.core.gl.shader;
+
+import net.minecraft.util.ResourceLocation;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+public class ShaderLoader {
+    public static String parse(String id) {
+        StringBuilder src = new StringBuilder("#version 460 core\n");
+        List<String> lines = ShaderLoadingParser.parseRoot(new ResourceLocation(id));
+        for (String line : lines) {
+            src.append(line).append('\n');
+        }
+        return src.toString();
+    }
+
+    //Use our own loader
+
+    private static final class ShaderLoadingParser {
+        private static final Pattern IMPORT_PATTERN = Pattern.compile("#import <(?<namespace>.*):(?<path>.*)>");
+        public static List<String> parseRoot(ResourceLocation id) {
+            List<String> out = new ArrayList<>();
+            for (String line : toLines(loadShaderAsset(id))) {
+                if (line.startsWith("#version")) {
+                    continue;
+                } else if (line.startsWith("#import")) {
+                    var match = IMPORT_PATTERN.matcher(line);
+                    if (!match.matches()) throw new IllegalArgumentException("Unknown import: " + line);
+                    var iid = new ResourceLocation(match.group("namespace"), match.group("path"));
+                    out.addAll(parseRoot(iid));
+                } else {
+                    out.add(line);
+                }
+            }
+            return out;
+        }
+
+        private static List<String> toLines(String src) {
+            List<String> out = new ArrayList<>();
+            try {
+                BufferedReader reader = new BufferedReader(new StringReader(src));
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    out.add(line);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return out;
+        }
+        private static String loadShaderAsset(ResourceLocation id) {
+            String path = String.format("/assets/%s/shaders/%s", id.getResourceDomain(), id.getResourcePath());
+            try (InputStream in = ShaderLoadingParser.class.getResourceAsStream(path)) {
+                if (in == null) {
+                    throw new RuntimeException("Shader not found: " + path);
+                } else {
+                    java.io.ByteArrayOutputStream bout = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int read;
+                    while ((read = in.read(buf)) != -1) {
+                        bout.write(buf, 0, read);
+                    }
+                    return new String(bout.toByteArray(), StandardCharsets.UTF_8);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to read shader source for " + path, e);
+            }
+        }
+    }
+}

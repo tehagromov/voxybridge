@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "voxyangelica",
+    "name": "Voxy Angelica",
+    "description": "Voxy LOD rendering mod ported to Angelica/GTNH 1.7.10",
+    "version": "${modVersion}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/GTNewHorizons/Angelica",
+    "updateUrl": "",
+    "authorList": ["omasa"],
+    "credits": "Original Voxy by MCRcortex, Angelica by GTNewHorizons",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["angelica", "gtnhlib"]
+  }
+]
