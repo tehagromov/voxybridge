@@ -1,5 +1,7 @@
 # Voxy Angelica
 
+
+[English version](README.en.md)
 Порт LoD-рендера [Voxy](https://github.com/MCRcortex/voxy) на Minecraft 1.7.10 с рендерером [Angelica](https://github.com/GTNewHorizons/Angelica).
 
 Мод строит и рисует дальние уровни детализации (LoD) из чанков 1.7.10: далёкий рельеф, деревья и воду видно далеко за пределами обычной прорисовки.
